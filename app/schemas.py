@@ -12,9 +12,7 @@ class Estimate(BaseModel):
         description="Story identifier exactly as in the backlog, e.g. US-3"
     )
     title: str = Field(description="Short title of the story")
-    points: Literal[1, 2, 3, 5, 8, 13, 21] = Field(
-        description="Story points from the Fibonacci series"
-    )
+    points: int = Field(description="Story points: one of the Fibonacci values 1, 2, 3, 5, 8, 13, 21")
     rationale: str = Field(
         description="One sentence: what drives the size (complexity, uncertainty, volume)"
     )
