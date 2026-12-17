@@ -5,10 +5,16 @@ Changes not staged for commit:
 	modified:   results/01_pytest.txt
 	modified:   results/02_real_runs.txt
 	modified:   results/03_git_status.txt
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	results/plans/
-	results/runs.csv
+	modified:   results/plans/R1.csv
+	modified:   results/plans/R1.md
+	modified:   results/plans/R2.csv
+	modified:   results/plans/R2.md
+	modified:   results/plans/R3.csv
+	modified:   results/plans/R3.md
+	modified:   results/plans/R4.csv
+	modified:   results/plans/R4.md
+	modified:   results/plans/R5.csv
+	modified:   results/plans/R5.md
+	modified:   results/runs.csv
 
 no changes added to commit (use "git add" and/or "git commit -a")
