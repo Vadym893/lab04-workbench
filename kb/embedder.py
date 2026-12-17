@@ -27,7 +27,10 @@ class GeminiEmbedder:
         self.model, self.dim, self.batch_size = model, dim, batch_size
         self.name = f"{model}:{dim}"
         self.calls = 0  # лічильник запитів до API
-        self._client = genai.Client()  # GEMINI_API_KEY з оточення
+        from google.genai import types
+
+        self._client = genai.Client(  # GEMINI_API_KEY з оточення; повтори при 429/503
+            http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=6, initial_delay=5, max_delay=60)))
 
     def _embed(self, texts: list[str], task: str) -> list[list[float]]:
         from google.genai import types

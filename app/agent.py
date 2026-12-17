@@ -46,4 +46,4 @@ def build_workflow(model: BaseLlm | str, kb_search: KbSearch | None = None) -> W
 
 
 def gemini() -> Gemini:
-    return Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=3))
+    return Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=6, initial_delay=5, max_delay=60))
