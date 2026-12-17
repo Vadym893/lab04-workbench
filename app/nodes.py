@@ -113,6 +113,9 @@ def capacity_issues(plan: dict, estimates: dict, capacity: int) -> list[str]:
     total = sum(points.get(s.get("story_id"), s.get("points") or 0) for s in selected)
     if total > capacity:
         issues.append(f"Сума {total} SP перевищує місткість {capacity} SP.")
+    deferred = set((plan or {}).get("deferred") or [])
+    for sid in sorted(deferred & set(ids)):
+        issues.append(f"{sid} одночасно в спринті і серед відкладених.")
     if not selected:
         issues.append("Не обрано жодної історії.")
     return issues
@@ -139,6 +142,11 @@ def capacity_check(ctx: Context, node_input) -> Event:
 def gate(ctx: Context, node_input) -> Event:
     """Рішення Scrum Master + ліміт ітерацій -> куди йти далі."""
     verdict = node_input or {}
+    if ctx.state.get(
+        "capacity_issues"
+    ):  # план з порушенням місткості не може бути погоджений
+        ctx.state["stop_reason"] = "capacity_violation"
+        return Event(route="publish", output=verdict)
     if verdict.get("decision") == "APPROVE":
         ctx.state["stop_reason"] = "approved"
         return Event(route="publish", output=verdict)
