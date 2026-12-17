@@ -1,0 +1,27 @@
+== 1. Тести (без API)
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/vadym/ai-agents/lab04-workbench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/vadym/ai-agents/lab04-workbench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/test_demo.py::test_demo_mode_runs_team_without_api PASSED          [  6%]
+tests/test_exporters_storage.py::test_csv_export_has_sprint_and_backlog_rows PASSED [ 12%]
+tests/test_exporters_storage.py::test_team_load PASSED                   [ 18%]
+tests/test_exporters_storage.py::test_save_never_overwrites_and_stays_in_inbox PASSED [ 25%]
+tests/test_exporters_storage.py::test_history_summary_and_check_constraints PASSED [ 31%]
+tests/test_exporters_storage.py::test_sus_score PASSED                   [ 37%]
+tests/test_service.py::test_team_uses_knowledge_base_context PASSED      [ 43%]
+tests/test_service.py::test_ask_returns_verified_sources PASSED          [ 50%]
+tests/test_service.py::test_save_plan_requires_reviewer PASSED           [ 56%]
+tests/test_service.py::test_rejected_request_has_no_plan_to_save PASSED  [ 62%]
+tests/test_ui.py::test_three_tabs_and_no_errors PASSED                   [ 68%]
+tests/test_ui.py::test_chat_answer_with_sources PASSED                   [ 75%]
+tests/test_ui.py::test_team_run_chart_and_human_approval PASSED          [ 81%]
+tests/test_ui.py::test_history_tab_shows_runs PASSED                     [ 87%]
+tests/test_ui.py::test_run_limit_disables_button PASSED                  [ 93%]
+tests/test_ui.py::test_missing_configuration_is_reported PASSED          [100%]
+
+============================== 16 passed in 6.28s ==============================
