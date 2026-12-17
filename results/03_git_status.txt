@@ -1,6 +1,8 @@
 On branch main
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	results/
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   results/01_pytest.txt
+	modified:   results/03_git_status.txt
 
-nothing added to commit but untracked files present (use "git add" to track)
+no changes added to commit (use "git add" and/or "git commit -a")

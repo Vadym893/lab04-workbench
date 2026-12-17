@@ -24,4 +24,4 @@ tests/test_ui.py::test_history_tab_shows_runs PASSED                     [ 87%]
 tests/test_ui.py::test_run_limit_disables_button PASSED                  [ 93%]
 tests/test_ui.py::test_missing_configuration_is_reported PASSED          [100%]
 
-============================== 16 passed in 6.28s ==============================
+============================== 16 passed in 5.41s ==============================
